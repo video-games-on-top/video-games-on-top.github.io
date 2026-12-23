@@ -81,6 +81,26 @@
     background-repeat: no-repeat;
     background-size: cover; /* Ensures the map image scales to dynamically fill the box canvas area */
 }
+        /* ==========================================================================
+   4. SAN ANTONIO TEAM MODAL
+   ========================================================================== */
+button.btn-primary { border: 0; cursor: pointer; }
+button.btn-primary:focus-visible, .modal-close:focus-visible { outline: 3px solid rgba(123,175,158,0.5); outline-offset: 2px; }
+body.modal-open { overflow: hidden; }
+
+.modal-overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(43,31,28,0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s; }
+.modal-overlay.is-open { opacity: 1; visibility: visible; }
+
+.modal-panel { position: relative; width: 100%; max-width: 64rem; background: #F4EFE6; border: 1px solid rgba(43,31,28,0.07); border-radius: 16px; box-shadow: 0 30px 60px -15px rgba(43,31,28,0.35); transform: translateY(24px) scale(0.98); transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+.modal-overlay.is-open .modal-panel { transform: none; }
+.modal-scroll { max-height: 88vh; overflow-y: auto; padding: 3.5rem 2rem 2.5rem; }
+
+.modal-close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(43,31,28,0.1); border-radius: 999px; background: white; color: #2B1F1C; cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease; }
+.modal-close:hover { background: #7BAF9E; color: white; }
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay, .modal-panel { transition: none; }
+}
     </style>
 </head>
 <body>
@@ -127,6 +147,9 @@
                 <p class="chapter-body mb-6">
                     The original chapter of streets2shelters. We actively assemble hygiene kits and run local donation drives to support shelters across the greater San Antonio area.
                 </p>
+                <button type="button" class="btn-primary" data-open-modal="satx-members-modal" aria-haspopup="dialog">
+                    Meet the Team
+                </button>
             </div>
 
             <div class="chapter-card">
@@ -171,6 +194,7 @@
                         <h3 class="text-base font-semibold leading-snug text-deep">San Antonio Chapter CEO</h3>
                         <p class="text-brand text-xs font-medium mt-2">Shamsullah Zarini</p>
                         <span class="tap-hint">Tap to learn more</span>
+
                     </div>
                     <div class="flip-back bg-gradient-to-br from-brand to-brandDark text-white text-center">
                         <div class="back-accent"></div>
@@ -234,7 +258,133 @@
 
         </div> </div> </section>
 
+<!-- San Antonio team modal -->
+<div id="satx-members-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="satx-modal-title" aria-hidden="true">
+    <div class="modal-panel">
+        <button type="button" class="modal-close" data-close-modal aria-label="Close team window">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
 
+        <div class="modal-scroll">
+            <div class="text-center mb-10">
+                <span class="chapter-state">Texas</span>
+                <h2 id="satx-modal-title" class="text-3xl md:text-4xl font-heading font-bold text-deep">San Antonio Team</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+                <!-- MEMBER CARD (copy this whole block for each new member) -->
+                <div class="flip-card card-hover r-scale d5">
+                    <div class="flip-inner" data-flip>
+                        <div class="flip-front bg-white p-5 text-center shadow-sm border border-brand/10">
+                            <div class="mx-auto mb-4 w-40 h-40 overflow-hidden rounded-full ring-4 ring-brand/10">
+                                <img src="images/harjot.jpg" class="w-full h-full object-cover" alt="Harjot Singh Jaura">
+                            </div>
+                            <h3 class="text-base font-semibold leading-snug">Logistics &amp; Supplies Manager</h3>
+                            <p class="text-brand text-xs font-medium mt-2">Harjot Singh Jaura</p>
+                            <span class="tap-hint">Tap to learn more</span>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-brand to-brandDark text-white text-center">
+                            <div class="back-accent"></div>
+                            <h3 class="text-sm font-semibold mb-2">About Harjot</h3>
+                            <p class="text-xs leading-relaxed text-white/90">I'm Harjot, a 9th grader at Brandeis High School. I love basketball, video games, and spending time with friends. I'm excited to contribute to this meaningful mission.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card card-hover r-scale d6">
+                    <div class="flip-inner" data-flip>
+                        <div class="flip-front bg-white p-5 text-center shadow-sm border border-brand/10">
+                            <div class="mx-auto mb-4 w-40 h-40 overflow-hidden rounded-full ring-4 ring-brand/10">
+                                <img src="images/nathan.jpg" class="w-full h-full object-cover" alt="Nathaniel Martinez">
+                            </div>
+                            <h3 class="text-base font-semibold leading-snug">Fundraising Director</h3>
+                            <p class="text-brand text-xs font-medium mt-2">Nathaniel Martinez</p>
+                            <span class="tap-hint">Tap to learn more</span>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-brand to-brandDark text-white text-center">
+                            <div class="back-accent"></div>
+                            <h3 class="text-sm font-semibold mb-2">About Nathaniel</h3>
+                            <p class="text-xs leading-relaxed text-white/90">I'm at Clark High School, a multi-sport athlete interested in engineering and business. I hope to attend UT Austin or MIT and build scalable solutions that create long-term community change.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card card-hover r-scale d7">
+                    <div class="flip-inner" data-flip>
+                        <div class="flip-front bg-white p-5 text-center shadow-sm border border-brand/10">
+                            <div class="mx-auto mb-4 w-40 h-40 overflow-hidden rounded-full ring-4 ring-brand/10">
+                                <div class="avatar-placeholder">MS</div>
+                            </div>
+                            <h3 class="text-base font-semibold leading-snug">Marketing &amp; Social Media Manager</h3>
+                            <p class="text-brand text-xs font-medium mt-2">Mayank Sandra</p>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-brand to-brandDark text-white text-center">
+                            <div class="back-accent"></div>
+                            <h3 class="text-sm font-semibold mb-2">About Mayank</h3>
+                            <p class="text-xs leading-relaxed text-white/90"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card card-hover r-scale d8">
+                    <div class="flip-inner" data-flip>
+                        <div class="flip-front bg-white p-5 text-center shadow-sm border border-brand/10">
+                            <div class="mx-auto mb-4 w-40 h-40 overflow-hidden rounded-full ring-4 ring-brand/10">
+                                <img src="images/tejas.jpg" class="w-full h-full object-cover" alt="Tejas Pendyala">
+                            </div>
+                            <h3 class="text-base font-semibold leading-snug">Director of Events &amp; Outreach</h3>
+                            <p class="text-brand text-xs font-medium mt-2">Tejas Pendyala</p>
+                            <span class="tap-hint">Tap to learn more</span>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-brand to-brandDark text-white text-center">
+                            <div class="back-accent"></div>
+                            <h3 class="text-sm font-semibold mb-2">About Tejas</h3>
+                            <p class="text-xs leading-relaxed text-white/90">Hey, I'm Tejas! Passionate about leadership, service, and business strategy in the nonprofit world. I hope to attend UPenn and build scalable solutions that improve lives.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card card-hover r-scale d9">
+                    <div class="flip-inner" data-flip>
+                        <div class="flip-front bg-white p-5 text-center shadow-sm border border-brand/10">
+                            <div class="mx-auto mb-4 w-40 h-40 overflow-hidden rounded-full ring-4 ring-brand/10">
+                                <div class="avatar-placeholder">DM</div>
+                            </div>
+                            <h3 class="text-base font-semibold leading-snug">Communications Officer</h3>
+                            <p class="text-brand text-xs font-medium mt-2">Deetya Mallikarjun</p>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-brand to-brandDark text-white text-center">
+                            <div class="back-accent"></div>
+                            <h3 class="text-sm font-semibold mb-2">About Deetya</h3>
+                            <p class="text-xs leading-relaxed text-white/90"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card card-hover r-scale d10">
+                    <div class="flip-inner" data-flip>
+                        <div class="flip-front bg-white p-5 text-center shadow-sm border border-brand/10">
+                            <div class="mx-auto mb-4 w-40 h-40 overflow-hidden rounded-full ring-4 ring-brand/10">
+                                <img src="images/kavin.jpg" class="w-full h-full object-cover" alt="Kavin Tripathi">
+                            </div>
+                            <h3 class="text-base font-semibold leading-snug">Community Engagement Lead</h3>
+                            <p class="text-brand text-xs font-medium mt-2">Kavin Tripathi</p>
+                            <span class="tap-hint">Tap to learn more</span>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-brand to-brandDark text-white text-center">
+                            <div class="back-accent"></div>
+                            <h3 class="text-sm font-semibold mb-2">About Kavin</h3>
+                            <p class="text-xs leading-relaxed text-white/90">I'm Kavin, a student at Johnson High School who loves music and spending time with friends. I'm passionate about helping people through difficult situations and hope to attend UT.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 <div id="footer-placeholder"></div>
 
 <script>
@@ -270,6 +420,43 @@
               document.querySelectorAll('[data-flip].flipped').forEach(inner => inner.classList.remove('flipped'));
               lastFlipped = null;
           }
+      });
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('satx-members-modal');
+      if (!modal) return;
+      const closeBtn = modal.querySelector('[data-close-modal]');
+      let opener = null;
+
+      const openModal = trigger => {
+        opener = trigger;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        closeBtn.focus();
+      };
+      const closeModal = () => {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        modal.querySelectorAll('[data-flip].flipped').forEach(el => el.classList.remove('flipped'));
+        if (opener) opener.focus();
+      };
+
+      document.querySelectorAll('[data-open-modal="satx-members-modal"]').forEach(btn => {
+        btn.addEventListener('click', e => { e.stopPropagation(); openModal(btn); });
+      });
+
+      // Close on backdrop click or the X button
+      modal.addEventListener('click', e => {
+        if (e.target === modal || e.target.closest('[data-close-modal]')) closeModal();
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
       });
     });
 </script>
